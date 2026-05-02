@@ -317,6 +317,7 @@
   .writing-item:nth-child(2) { animation-delay: 0.12s; }
   .writing-item:nth-child(3) { animation-delay: 0.19s; }
   .writing-item:nth-child(4) { animation-delay: 0.26s; }
+  .writing-item:nth-child(5) { animation-delay: 0.33s; }
 
   /* ===== RESPONSIVE ===== */
   @media (max-width: 600px) {
@@ -378,6 +379,15 @@
         <h2 class="writing-title">Kamień w bucie</h2>
         <p class="writing-excerpt">Pamiętam ten moment do teraz. Pachniało kredą po świeżo startej tablicy. To była chyba piąta klasa.</p>
       </li>
+      <li class="writing-item" onclick="showArticle('przyjazn')">
+        <div class="writing-meta">
+          <span class="tag">Esej</span>
+          <span class="dot">●</span>
+          <span>Maj 2026</span>
+        </div>
+        <h2 class="writing-title">Przyjaźń</h2>
+        <p class="writing-excerpt">Ten wieczór wydawał się być zwykłym wieczorem. Koniec pracy, podróż autem. Ale te wieczory właśnie zwykły zmieniać się w magię.</p>
+      </li>
     </ul>
 
     <ul class="writing-list" id="writing-list-en" style="display:none;">
@@ -408,6 +418,15 @@
         <h2 class="writing-title">A Stone in My Shoe</h2>
         <p class="writing-excerpt">I remember that moment to this day. The smell of chalk from a freshly wiped blackboard. I was maybe ten or eleven.</p>
       </li>
+      <li class="writing-item" onclick="showArticle('friendship')">
+        <div class="writing-meta">
+          <span class="tag">Essay</span>
+          <span class="dot">●</span>
+          <span>May 2026</span>
+        </div>
+        <h2 class="writing-title">Friendship</h2>
+        <p class="writing-excerpt">That evening seemed like any other. Work done, a drive home. But those evenings have a way of turning into magic.</p>
+      </li>
     </ul>
   </div>
 
@@ -431,6 +450,54 @@
         <p>If you'd like to get in touch, write to me: <a href="mailto:dzieszko@gmail.com" style="color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-border); transition: text-decoration-color 0.2s;">dzieszko@gmail.com</a></p>
       </div>
     </div>
+  </div>
+
+  <!-- ARTICLE: PRZYJAŹŃ (PL) -->
+  <div class="page" id="page-przyjazn">
+    <div class="article-header">
+      <a class="article-back" onclick="showPage('home')">← Wróć do tekstów</a>
+      <div class="writing-meta">
+        <span class="tag">Esej</span>
+        <span class="dot">●</span>
+        <span>Maj 2026</span>
+      </div>
+      <h1>Przyjaźń</h1>
+    </div>
+    <div class="article-body">
+      <p>Ten wieczór wydawał się być zwykłym wieczorem. Koniec pracy, podróż autem. Ale te wieczory właśnie zwykły zmieniać się w magię. Gdy wychodzimy na scenę, wszyscy poza nami schowani są w świetle reflektorów. Ja zazwyczaj mówię 'Dobry Wieczór' i zapada cisza, której można wręcz dotknąć. W tej chwili czuję się jak twórca. Mogę ten wieczór pchnąć w dowolnym kierunku. Mogę wyczarować absolutnie wszystko używając jedynie (a może aż) słów i dźwięków. Przez lata pokochałem tę odpowiedzialność. Wciąż przerażająca, ale też uzależniająca. Kim jestem, by móc zdecydować o tym jak przez najbliższe dwie godziny poczuje się ponad setka ludzi? A jednak, z pomocą muzyki można uwolnić cały wachlarz czasem sprzecznych emocji.</p>
+      <p>Gramy więc frazę za frazę czując jak nie tylko muzyka nas przenika. Przenikają nas lata znajomości, przygód. Przenikają nas sporadyczne kłótnie i szczere uściski. Przenikają nas przeprowadzki, troska o nasze dzieci, emigracje i domy, które kupiliśmy lub zbudowaliśmy. Domy z których przyszło nam się wyprowadzić. Przenikają nas parapetówki, rozstania, wyzwania i powroty. A do tego, i przede wszystkim, miłość nas przenika. Miłość do życia, miłość do siebie. Siadamy lub stajemy zawsze w półksiężycu, w uśmiechu. Żebyśmy się widzieli, gdy się tym dzielimy. Żebyśmy byli blisko siebie. Żeby oddać całe przepastne garści każdemu, kto chce trochę nabrać dla siebie.</p>
+      <p>W naszych życiach zmieniło się wiele, jeśli nie wszystko. Wywróciliśmy je do góry nogami i na lewą stronę. Czasem z rzadka pisząc do siebie przez lata. Czasem spędzając do imentu każdą chwilę. Ale ja zasypiam z myślą, że Ci ludzie są w moim sercu w każdej sekundzie każdego dnia. Wiem, że gdy posypie się wszystko, oni będą. Rzucą wszystko, by być obok mnie, gdy będzie to potrzebne. Bez pytań. Bez wyrzutów sumienia. Tak działa ten niepisany pakt.</p>
+      <p>We wszystkich tych zawirowaniach, w całym tym zamęcie, to przyjaciele często byli busolą i kotwicą. Ta relacja musiała jednak dojrzeć, okrzepnąć. Musiała się zestarzeć i wykuć się w wielu próbach i trudzie. Upłynęło sporo czasu, kilka razy dzwoniliśmy do siebie późno w nocy, nasze skrzynki zapełniły zdjęcia dzieci. Ale poza tymi momentami, każdy zawsze na końcu musi wrócić do siebie. A ze sobą, w tych najważniejszych chwilach, zawsze jest się sam na sam. I kluczowe okazuje się kogo spotka się właśnie wtedy.</p>
+      <p>Ja spotkałem raczej wymagającego, wiecznie niezadowolonego skurwysyna. Nikt nie powiedział mi nigdy tak strasznych rzeczy, jak mój wewnętrzny głos. Nikt nie był nigdy dla mnie tak okrutny, bezlitosny i nieprzejednany w swojej krytyce. Przez lata było mnie dwóch. Jeden, który potrafi tworzyć, czarować słowami i dźwiękiem. I drugi, który tych słów, choć niewypowiadanych na głos, używał by się kaleczyć. Gdy osiągałem sukces, częstował mnie syndromem oszusta. Gdy wątpiłem, ochoczo potwierdzał. Gdy miałem nadzieję, starał się ją odebrać. A gdy upadałem pod ciężarem swoich myśli i życia - kopał mnie leżącego. Myślałem, że tym kimś jestem ja sam. Ale okazało się, że to ktoś kto jedzie na gapę. Kto mieszka we mnie, a powinien się wyprowadzić. Przez lata starań, dociekań i analiz zobaczyłem i uznałem, że prawdziwą krzywdę robię sobie tylko ja. Tylko ja mogę dać sobie zgodę na to by przestać.</p>
+      <p>Postanowiłem być dla siebie tym kim są dla mnie Ci, z którymi dzielę scenę. Ci, którzy sprawiają, że dni są lepsze, spokojniejsze, mam więcej odwagi i zwyczajnie chce mi się żyć. Tego nauczyły mnie długie lata nienachalnie pielęgnowanej przyjaźni.</p>
+      <p>Kiedyś, daleko na wschodzie, przy dogasającym ognisku, gdy chłód muskał już po plecach, pełen przerażenia odważyłem się zagrać swój pierwszy napisany od początku do końca utwór. Zapadła wzruszająca cisza. Usłyszałem, że to było piękne. To było drobne, ciche potwierdzenie tego, że intuicja to bardzo nienachalny, ale skuteczny nauczyciel.</p>
+      <p>I to właśnie cisza oraz spokój okazały się kluczem. W chwilach niepewności i zwątpienia, łatwo pomylić ruch i działanie z szukaniem odpowiedzi. Z poszukiwaniem nas samych. Działanie przynosi chwilową ulgę, ale zostawia na koniec jeszcze więcej trudnej do zniesienia pustki. Cisza swędzi na początku, ale z czasem koi i daje przestrzeń na odpowiedzi. Czas spędzony w zgodzie ze sobą to dla mnie ostateczna miara udanego życia. Ten czas wykuwa się w ciszy. W każdym jej odcieniu. W ciszy przed koncertem, w ciszy przy ognisku, w ciszy po prostu. Gdy nie wiem, co robić - siadam w ciszy. Jej odpowiedzi nigdy mnie jeszcze nie zawiodły.</p>
+    </div>
+    <div class="article-end">· · ·</div>
+  </div>
+
+  <!-- ARTICLE: FRIENDSHIP (EN) -->
+  <div class="page" id="page-friendship">
+    <div class="article-header">
+      <a class="article-back" onclick="showPage('home')">← Back to writing</a>
+      <div class="writing-meta">
+        <span class="tag">Essay</span>
+        <span class="dot">●</span>
+        <span>May 2026</span>
+      </div>
+      <h1>Friendship</h1>
+    </div>
+    <div class="article-body">
+      <p>That evening seemed like any other. Work done, a drive home. But those evenings have a way of turning into magic. When we step on stage, everyone but us is hidden behind the lights. I usually say 'Good evening' and a silence falls - one you could almost touch. In that moment I feel like a creator. I can steer the night in any direction. I can conjure absolutely anything using only - or perhaps precisely - words and sound. Over the years I've grown to love that responsibility. Still petrifying, but addictive. Who am I to decide how over a hundred people will feel for the next two hours? And yet, with music, you can unleash a whole spectrum of sometimes contradictory emotions.</p>
+      <p>We play phrase by phrase, feeling how it's not just music that runs through us. Years of friendship run through us, years of adventure. Occasional arguments and honest hugs run through us. Moves across borders run through us, caring for our children, emigrations and houses we bought or built. Houses we had to leave behind. Housewarming parties, breakups, challenges and returns run through us. And above all - love runs through us. Love of life, love of one another. We always sit or stand in a crescent, in a smile. So we can see each other as we share this. So we can be close. So we can offer whole overflowing handfuls to anyone who wants to take some for themselves.</p>
+      <p>In our lives, much has changed - if not everything. We've turned them upside down and inside out. Sometimes barely writing to each other for years. Sometimes spending every waking moment together. But I fall asleep knowing these people are in my heart every second of every day. I know that when everything falls apart, they'll be there. They'll drop everything to be beside me when it matters. No questions. No guilt. That's how this unwritten pact works.</p>
+      <p>Through all the turbulence, through all the chaos, friends were often both compass and anchor. But the bond had to mature, to harden. It had to age and be forged through many trials. A lot of time passed, we called each other late at night more than once, our inboxes filled with photos of our children. But beyond those moments, everyone must eventually return to themselves. And in those most important moments, you are always alone with yourself. What matters is who you find when you get there.</p>
+      <p>I found a demanding, perpetually dissatisfied bastard. No one has ever said such terrible things to me as my own inner voice. No one has ever been so cruel, so merciless, so relentless in their criticism. For years there were two of me. One who could create, who could cast spells with words and sound. And another who used those same words — though never spoken aloud — to wound himself. When I succeeded, he served me impostor syndrome. When I doubted, he eagerly confirmed. When I had hope, he tried to take it away. And when I collapsed under the weight of my own thoughts and life — he kicked me while I was down. I thought that person was me. But it turned out to be someone riding without a ticket. Someone living inside me who should have moved out long ago. Through years of effort, searching and honest reflection, I saw and accepted that the only one truly hurting me was myself. Only I could give myself permission to stop.</p>
+      <p>I decided to be for myself what those I share the stage with are for me. The ones who make the days better, calmer, who give me more courage and simply make me want to live. That's what long years of quietly nurtured friendship taught me.</p>
+      <p>Once, far to the east, by a dying fire, the cold already brushing against my back, I found the courage — terrified — to play the first song I had ever written start to finish. A moving silence fell. I was told it was beautiful. A small, quiet confirmation that intuition is a very unassuming but effective teacher.</p>
+      <p>And it was silence and stillness that turned out to be the key. In moments of uncertainty and doubt, it's easy to mistake motion and action for searching for answers. For searching for ourselves. Action brings temporary relief but in the end leaves behind even more unbearable emptiness. Silence itches at first, but with time it soothes and makes room for answers. Time spent at peace with myself — that is, for me, the ultimate measure of a life well lived. That time is forged in silence. In every shade of it. In the silence before a concert, in the silence by a fire, in silence simply. When I don't know what to do, I sit in silence. Its answers have never failed me yet.</p>
+    </div>
+    <div class="article-end">· · ·</div>
   </div>
 
   <!-- ARTICLE: KAMIEŃ W BUCIE (PL) -->
