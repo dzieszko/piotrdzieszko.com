@@ -318,6 +318,7 @@
   .writing-item:nth-child(3) { animation-delay: 0.19s; }
   .writing-item:nth-child(4) { animation-delay: 0.26s; }
   .writing-item:nth-child(5) { animation-delay: 0.33s; }
+  .writing-item:nth-child(6) { animation-delay: 0.40s; }
 
   /* ===== RESPONSIVE ===== */
   @media (max-width: 600px) {
@@ -388,6 +389,15 @@
         <h2 class="writing-title">Przyjaźń</h2>
         <p class="writing-excerpt">Ten wieczór wydawał się być zwykłym wieczorem. Koniec pracy, podróż autem. Ale te wieczory właśnie zwykły zmieniać się w magię.</p>
       </li>
+      <li class="writing-item" onclick="showArticle('podloga')">
+        <div class="writing-meta">
+          <span class="tag">Esej</span>
+          <span class="dot">●</span>
+          <span>Maj 2026</span>
+        </div>
+        <h2 class="writing-title">Skrzypiąca podłoga</h2>
+        <p class="writing-excerpt">Skrzypiąca podłoga. Ten dźwięk, którego nie da się zapomnieć. Podobnie jak mojego mieszkania. Mojego pierwszego kąta, który urządziłem całkowicie sam.</p>
+      </li>
     </ul>
 
     <ul class="writing-list" id="writing-list-en" style="display:none;">
@@ -426,6 +436,15 @@
         </div>
         <h2 class="writing-title">Friendship</h2>
         <p class="writing-excerpt">That evening seemed like any other. Work done, a drive home. But those evenings have a way of turning into magic.</p>
+      </li>
+      <li class="writing-item" onclick="showArticle('creaky-floor')">
+        <div class="writing-meta">
+          <span class="tag">Essay</span>
+          <span class="dot">●</span>
+          <span>May 2026</span>
+        </div>
+        <h2 class="writing-title">The Creaky Floor</h2>
+        <p class="writing-excerpt">A creaky floor. A sound hard to forget. Much like the apartment itself. My first place, set up entirely on my own.</p>
       </li>
     </ul>
   </div>
@@ -652,6 +671,54 @@
       <p>I used to walk into the city center just to read. Back then I read Tove Jansson's short stories. I loved her writing so much. I had no idea that one day I would be reading her words almost every evening to my own child before bedtime. Life felt upside down. I realized you can't run away from yourself — from your fears and worries. And yet, unexpectedly, this new reality brought me peace and comfort, rocking me gently to sleep each night. There were moments when I actually liked being myself. Before that, it had happened very rarely.</p>
       <p>I needed that time to get to know myself. To spend a while alone. To carve away some illusions and expectations, and give myself space to discover who I really was. I immersed myself in solitude for a while. It sobered me up. Deeply. And then I met people. One night out, a few faces, a dozen games of pool — and somehow life began to settle into place. Hours spent in the park throwing a frisbee and smoking hand-rolled cigarettes — I couldn't afford the packaged ones. Beer someone offered or bought at a pub. Long conversations into the night, morning showers with a hangover, sandwiches for a job that stubbornly refused to become a real job. Those three months passed in the blink of an eye. I barely noticed when I was writing the final documentation for my project, knowing no one would probably ever open it. I kept thinking how extraordinary it must be to have a stable job that gives you a good life. I began to believe it was possible. And surely then that hole — that emptiness I had carried for as long as I could remember — would finally disappear.</p>
       <p>With little hope, I went to two job interviews at my company. One went very badly. I gave the other no chance at all. It was a pleasant, relaxed conversation — it didn't even sound like a job interview. I handed back my pass, packed my suitcase — I still owned very little — and boarded a plane home, back to my old life, back to a version of myself I knew so well and had no desire to be.</p>
+    </div>
+    <div class="article-end">· · ·</div>
+  </div>
+
+  <!-- ARTICLE: SKRZYPIĄCA PODŁOGA (PL) -->
+  <div class="page" id="page-podloga">
+    <div class="article-header">
+      <a class="article-back" onclick="showPage('home')">← Wróć do tekstów</a>
+      <div class="writing-meta">
+        <span class="tag">Esej</span>
+        <span class="dot">●</span>
+        <span>Maj 2026</span>
+      </div>
+      <h1>Skrzypiąca podłoga</h1>
+    </div>
+    <div class="article-body">
+      <p>Skrzypiąca podłoga. Ten dźwięk, którego nie da się zapomnieć. Podobnie jak mojego mieszkania. Mojego pierwszego kąta, który urządziłem całkowicie sam. Kilka miesięcy wcześniej tylko odwiedzałem znajomego na tym poddaszu. Za chwilę miałem wrócić do domu i już nigdy nie wrócić do Belgii. A jednak Belgia ciężko i długo zapracowała na miano mojej Drugiej Ojczyzny. Ja za to wprowadziłem się niebawem do niewielkiej kawalerki, przytulnej mansardy z antresolą. A po jej podłodze nie dało się chodzić cicho.</p>
+      <p>Wracałem popołudniami z pracy nie do końca wierząc, że to wszystko dzieje się naprawdę. Uczyłem się samotności. Układałem każdy dzień z uwagą. Pielęgnowałem nowe przyjaźnie, dojrzewałem niespiesznie jak owoc, który nie wątpi, że zawsze wyjdzie słońce. Spałem niewiele, sporo rozmyślałem, spędzałem mnóstwo czasu w parku. Słuchałem muzyki i tęskniłem za domem. Tęskniłem nie wiedząc, że to za czym tęsknię przeminęło. Życie postanowiło popłynąć dalej, a ja wciąż oglądałem się kiedy wróci.</p>
+      <p>Nie dawałem zbytnio okazji tej podłodze hałasować. Wstawałem wcześnie, wracałem po zmroku, praktycznie prosto do łóżka. Weekendy zaskakiwały mnie swoją powolnością, tą niezwykłą niespiesznością. Belgowie uczyli mnie jak smakować życie. Jak spać dłużej, kończyć pracę wcześniej i spotykać się. Spotykać bez końca. Z uciskającą tęsknotą postanowiłem rozgościć się w tym wszystkim. Żyłem z dnia na dzień nie mogąc doczekać się świtu. Rytm wyznaczały powroty do domu, koncerty, wizyty przyjaciół, codzienność w parku, wyjazdy służbowe i krótkie noce niezależnie od pory roku. Rano rytm wyznaczało radio. I Marcin Łukawski, który mówił do mnie codziennie, gdy parzyłem kawę.</p>
+      <p>Pewnego dnia mocno w tym wszystkim rozgoszczony pozwoliłem sobie na myśl: chciałbym, żeby tak było zawsze. To bardzo kusząca myśl, ale nic nigdy nie jest na zawsze.</p>
+      <p>Jest takie uczucie, gdy budzimy się rano z głębokim, rozlewającym się uczuciem, że bycie w naszej skórze to najwłaściwsze z miejsc. Słowo, które najlepiej opisuje ten stan to lekkość. Lekko się chodzi, lekko się myśli. Na twarzy jest ledwo zauważalny uśmiech. A z tyłu głowy delikatnie bzyczy to przekonanie: wszystko będzie dobrze, a jak nie będzie, to też w porządku.</p>
+      <p>Ta lekkość nie znika nagle. Ona lekko eroduje każdego dnia. Łatwo przychodzi mi nie zauważyć, że wkrada się ciężkość. Myśli jest nieco więcej. I są one coraz bardziej niespokojne. Niepostrzeżenie zaczynam martwić się tym, co myśli o mnie świat. Zapominam, że przecież ja jestem światem. Skóra staje się nieco za ciasna, sny krótsze, tętno wyższe. Zależy mi coraz bardziej, żeby życie było po mojemu. Czekam na konkretne wydarzenia, denerwuję się, gdy nie nadchodzą. Zamiast oddychać, zamieram. Zamiast czekać, działam. Zamiast zwolnić, przyspieszam. Aż nagle ta uwita sieć rozpada się w drobne chujki. Noce są przerażające, dni pełne łez lub strachu. A podłoga skrzypi wciąż tak samo.</p>
+      <p>W tym samym mieszkaniu. W tym samym łóżku. Nawet pościel z IKEI była ta sama. W powolny sposób, małymi decyzjami każdego dnia przeszedłem od mojego miejsca na ziemi, swojego bezpiecznego kąta, do pewnej soboty. Zlany potem, po nieprzespanej nocy spakowałem najpotrzebniejsze rzeczy, wsiadłem do auta i niemal bez przerwy pojechałem jedenaście godzin prosto do domu. Do mamy. Czułem, że to jedyna enklawa bezpieczeństwa jaka została mi na całym świecie.</p>
+      <p>Powrót był trudny. Oswojenie swojego mieszkania zajęło sporo czasu. Wielokrotnie chciałem z niego uciec. Nie mogłem znieść skrzypiącej podłogi. I teraz, gdy wspominam to miejsce, moją drugą ojczyznę, moją życiową inicjację, wiem że to miejsce oferuje najpiękniejsze i najmroczniejsze wspomnienia jednocześnie. Podłoga może skrzypieć zachęcająco będąc potwierdzeniem, że jestem u siebie. Może też skrzypieć boleśnie, nie dając szansy odprężyć się głowie. I to jest w porządku. Bo podłoga w moim mieszkaniu po prostu skrzypiała.</p>
+    </div>
+    <div class="article-end">· · ·</div>
+  </div>
+
+  <!-- ARTICLE: THE CREAKY FLOOR (EN) -->
+  <div class="page" id="page-creaky-floor">
+    <div class="article-header">
+      <a class="article-back" onclick="showPage('home')">← Back to writing</a>
+      <div class="writing-meta">
+        <span class="tag">Essay</span>
+        <span class="dot">●</span>
+        <span>May 2026</span>
+      </div>
+      <h1>The Creaky Floor</h1>
+    </div>
+    <div class="article-body">
+      <p>A creaky floor. A sound hard to forget. Much like the apartment itself. My first place, set up entirely on my own. A few months earlier I'd only been visiting a friend in that attic. I was about to go home and never return to Belgium. And yet Belgium had worked hard and long to earn the title of my Second Homeland. Soon enough I moved into a small studio, a cozy attic with a mezzanine. And you couldn't walk across that floor without being heard.</p>
+      <p>I'd come home from work in the afternoons barely believing any of it was real. I was learning solitude. I arranged each day with care. I nurtured new friendships, ripened slowly like a fruit that never doubts the sun will come. I slept little, thought a lot, spent hours in the park. I listened to music and missed home. I missed it without knowing that what I missed was already gone. Life had decided to move on, and I kept looking back, waiting for it to return.</p>
+      <p>I didn't give that floor many chances to make noise. I'd get up early, come back after dark, practically straight to bed. Weekends surprised me with their slowness, that remarkable unhurriedness. The Belgians were teaching me how to savor life. How to sleep longer, finish work earlier, and meet up. Meet up endlessly. With a tight ache of longing, I decided to settle into all of it. I lived day to day, barely able to wait for dawn. The rhythm was set by homecomings, concerts, visits from friends, afternoons in the park, work trips, and short nights regardless of the season. In the mornings the rhythm was set by the radio. And by Marcin Łukawski, who spoke to me every day while I brewed my coffee.</p>
+      <p>One day, deeply settled in all of this, I allowed myself a thought: I wish it could stay like this forever. A very tempting thought — but nothing ever lasts forever, right?</p>
+      <p>There's a feeling when you wake up in the morning with a deep, spreading sense that being in your own skin is exactly where you belong. The word that best describes it is lightness. You walk lightly, think lightly. There's a barely noticeable smile on your face. And in the back of your mind, a quiet hum: everything will be fine — and if it won't, that's fine too.</p>
+      <p>That lightness doesn't vanish all at once. It erodes, gently, a little each day. It's easy not to notice the heaviness creeping in. There are a few more thoughts than before. And they grow restless. Without realizing it, I start worrying about what the world thinks of me. I forget that I am the world. My skin grows a little too tight, my sleep shorter, my pulse quicker. I care more and more about life going my way. I wait for certain things to happen, get anxious when they don't. Instead of breathing, I freeze. Instead of waiting, I act. Instead of slowing down, I speed up. Until the whole web I've spun falls apart spectacularly. Nights become terrifying, days full of tears or fear. And the floor creaks just the same.</p>
+      <p>In the same apartment. In the same bed. Even the IKEA sheets were the same. Slowly, through small decisions made every day, I had gone from my place on earth, my safe corner, to a certain Saturday. Drenched in sweat after a sleepless night, I packed the essentials, got in the car, and drove eleven hours almost without stopping, straight home. To my mom. I felt it was the only enclave of safety left in the entire world.</p>
+      <p>Coming back was hard. It took a long time to reclaim my apartment. I wanted to flee from it many times over. I couldn't stand the creaky floor. And now, when I think of that place — my second homeland, my initiation into life — I know it holds the brightest and darkest memories at once. The floor can creak invitingly, a confirmation that I'm home. It can also creak painfully, giving my mind no chance to rest. And that's all right. Because the floor in my apartment simply creaked.</p>
     </div>
     <div class="article-end">· · ·</div>
   </div>
