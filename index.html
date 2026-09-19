@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Piotr Dzieszko</title>
+<meta name="description" content="Piotr Dzieszko — teksty i refleksje. Eseje o powrocie do siebie, ciszy i codziennym zachwycie.">
+<link rel="canonical" id="canonical-link" href="https://piotrdzieszko.com/">
+<meta property="og:site_name" content="Piotr Dzieszko">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Piotr Dzieszko — Teksty i refleksje">
+<meta property="og:url" content="https://piotrdzieszko.com/">
+<meta property="og:locale" content="pl_PL">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -259,6 +266,26 @@
     font-size: 1.4rem;
     color: var(--color-text-tertiary);
     letter-spacing: 0.3em;
+  }
+
+  .share-link {
+    display: block;
+    margin: 18px auto 0;
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    background: none;
+    border: none;
+    padding: 6px 4px;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .share-link:hover {
+    color: var(--color-text);
   }
 
   /* ===== PAGE: ABOUT ===== */
@@ -822,82 +849,204 @@
 </footer>
 
 <script>
-  let currentLang = 'pl';
+  /* ===== ROUTING =====
+     Adresy mają postać #/<jezyk>/<slug>, np.
+       #/pl                       — lista tekstów (PL)
+       #/en                       — writing list (EN)
+       #/pl/o-mnie  |  #/en/about — podstrona o mnie
+       #/pl/herbata |  #/en/tea   — konkretny esej
+     Slug eseju jednoznacznie wskazuje język, więc #/en/tea i #/tea
+     otwierają to samo. Nowy esej: dopisz wpis do ESSAYS poniżej.     */
 
-  function showPage(pageId) {
+  const ESSAYS = [
+    { pl: { page: 'gandawa',      slug: 'jak-to-sie-wszystko-zaczelo', title: 'Jak to się wszystko zaczęło' },
+      en: { page: 'ghent',        slug: 'how-it-all-started',          title: 'How it all started' } },
+    { pl: { page: 'przypadek',    slug: 'przypadek',                   title: 'Przypadek' },
+      en: { page: 'chance',       slug: 'chance',                      title: 'Chance' } },
+    { pl: { page: 'kamien',       slug: 'kamien-w-bucie',              title: 'Kamień w bucie' },
+      en: { page: 'stone',        slug: 'a-stone-in-my-shoe',          title: 'A Stone in My Shoe' } },
+    { pl: { page: 'przyjazn',     slug: 'przyjazn',                    title: 'Przyjaźń' },
+      en: { page: 'friendship',   slug: 'friendship',                  title: 'Friendship' } },
+    { pl: { page: 'podloga',      slug: 'skrzypiaca-podloga',          title: 'Skrzypiąca podłoga' },
+      en: { page: 'creaky-floor', slug: 'the-creaky-floor',            title: 'The Creaky Floor' } },
+    { pl: { page: 'herbata',      slug: 'herbata',                     title: 'Herbata' },
+      en: { page: 'tea',          slug: 'tea',                         title: 'Tea' } }
+  ];
+
+  const UI = {
+    pl: { nav: 'Teksty',  about: 'O mnie', aboutSlug: 'o-mnie',
+          footer: 'Piotr Dzieszko — Teksty i refleksje',
+          homeTitle: 'Piotr Dzieszko — Teksty i refleksje',
+          aboutTitle: 'O mnie — Piotr Dzieszko',
+          locale: 'pl_PL', copy: 'Skopiuj link', copied: 'Skopiowano ✓' },
+    en: { nav: 'Writing', about: 'About',  aboutSlug: 'about',
+          footer: 'Piotr Dzieszko — Words and reflections',
+          homeTitle: 'Piotr Dzieszko — Words and reflections',
+          aboutTitle: 'About — Piotr Dzieszko',
+          locale: 'en_US', copy: 'Copy link', copied: 'Copied ✓' }
+  };
+
+  let currentLang = 'pl';
+  let currentView = { kind: 'home' };
+  let firstRender = true;
+
+  function hashFor(lang, view) {
+    let slug = '';
+    if (view.kind === 'about') slug = UI[lang].aboutSlug;
+    if (view.kind === 'essay') slug = ESSAYS[view.index][lang].slug;
+    return '#/' + lang + (slug ? '/' + slug : '');
+  }
+
+  function parseHash() {
+    const parts = (location.hash || '').replace(/^#\/?/, '').split('/').filter(Boolean);
+    let lang = null, slug = '';
+    if (parts[0] === 'pl' || parts[0] === 'en') { lang = parts[0]; slug = parts[1] || ''; }
+    else { slug = parts[0] || ''; }
+
+    if (slug) {
+      for (const l of ['pl', 'en']) {
+        if (slug === UI[l].aboutSlug) return { lang: lang || l, view: { kind: 'about' } };
+        const i = ESSAYS.findIndex(e => e[l].slug === slug);
+        if (i !== -1) return { lang: l, view: { kind: 'essay', index: i } };
+      }
+    }
+    return { lang: lang || currentLang, view: { kind: 'home' } };
+  }
+
+  function setMeta(property, content) {
+    let el = document.querySelector('meta[property="' + property + '"]');
+    if (!el) {
+      el = document.createElement('meta');
+      el.setAttribute('property', property);
+      document.head.appendChild(el);
+    }
+    el.setAttribute('content', content);
+  }
+
+  function applyRoute(lang, view, scroll) {
+    currentLang = lang;
+    currentView = view;
+    const t = UI[lang];
+
+    document.documentElement.lang = lang;
+    document.getElementById('lang-pl').classList.toggle('lang-active', lang === 'pl');
+    document.getElementById('lang-en').classList.toggle('lang-active', lang === 'en');
+    document.getElementById('writing-list-pl').style.display = lang === 'pl' ? 'block' : 'none';
+    document.getElementById('writing-list-en').style.display = lang === 'en' ? 'block' : 'none';
+    document.getElementById('about-pl').style.display = lang === 'pl' ? 'block' : 'none';
+    document.getElementById('about-en').style.display = lang === 'en' ? 'block' : 'none';
+    document.querySelector('[data-page="home"]').textContent = t.nav;
+    document.querySelector('[data-page="about"]').textContent = t.about;
+    document.querySelector('.footer-text').textContent = t.footer;
+    document.querySelectorAll('.share-link').forEach(b => { b.textContent = t.copy; });
+
+    let pageId, title;
+    if (view.kind === 'essay') {
+      pageId = ESSAYS[view.index][lang].page;
+      title = ESSAYS[view.index][lang].title + ' — Piotr Dzieszko';
+    } else if (view.kind === 'about') {
+      pageId = 'about';
+      title = t.aboutTitle;
+    } else {
+      pageId = 'home';
+      title = t.homeTitle;
+    }
+
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.getElementById('page-' + pageId).classList.add('active');
-
     document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-    document.querySelector('[data-page="' + pageId + '"]')?.classList.add('active');
+    const navKey = view.kind === 'about' ? 'about' : 'home';
+    document.querySelector('[data-page="' + navKey + '"]')?.classList.add('active');
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.title = title;
+    setMeta('og:title', title);
+    setMeta('og:url', location.href);
+    setMeta('og:locale', t.locale);
+    const canonical = document.getElementById('canonical-link');
+    if (canonical) canonical.href = location.href;
 
-    // Re-trigger animations on writing items
     if (pageId === 'home') {
-      const items = document.querySelectorAll('.writing-item');
-      items.forEach(item => {
+      document.querySelectorAll('.writing-item').forEach(item => {
         item.style.animation = 'none';
         item.offsetHeight;
         item.style.animation = '';
       });
     }
+
+    if (scroll !== false) window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // GoatCounter liczy tylko pierwsze wejście — zgłaszamy kolejne "podstrony" ręcznie
+    if (!firstRender && window.goatcounter && typeof window.goatcounter.count === 'function') {
+      window.goatcounter.count({ path: location.pathname + location.hash, title: title, event: false });
+    }
+    firstRender = false;
+  }
+
+  function navigate(lang, view) {
+    const target = hashFor(lang, view);
+    if (location.hash === target) applyRoute(lang, view);
+    else location.hash = target; // hashchange -> applyRoute
+  }
+
+  // ===== Handlery używane w atrybutach onclick =====
+  function showPage(pageId) {
+    navigate(currentLang, { kind: pageId === 'about' ? 'about' : 'home' });
   }
 
   function showArticle(id) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById('page-' + id).classList.add('active');
-    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const i = ESSAYS.findIndex(e => e.pl.page === id || e.en.page === id);
+    if (i === -1) return showPage('home');
+    navigate(ESSAYS[i].en.page === id ? 'en' : 'pl', { kind: 'essay', index: i });
   }
 
   function toggleLang() {
-    currentLang = currentLang === 'pl' ? 'en' : 'pl';
+    navigate(currentLang === 'pl' ? 'en' : 'pl', currentView);
+  }
 
-    const plEl = document.getElementById('lang-pl');
-    const enEl = document.getElementById('lang-en');
-
-    if (currentLang === 'en') {
-      plEl.classList.remove('lang-active');
-      enEl.classList.add('lang-active');
-      document.getElementById('writing-list-pl').style.display = 'none';
-      document.getElementById('writing-list-en').style.display = 'block';
-      document.getElementById('about-pl').style.display = 'none';
-      document.getElementById('about-en').style.display = 'block';
-      document.querySelector('[data-page="home"]').textContent = 'Writing';
-      document.querySelector('[data-page="about"]').textContent = 'About';
-      document.querySelector('.footer-text').textContent = 'Piotr Dzieszko — Words and reflections';
-    } else {
-      plEl.classList.add('lang-active');
-      enEl.classList.remove('lang-active');
-      document.getElementById('writing-list-pl').style.display = 'block';
-      document.getElementById('writing-list-en').style.display = 'none';
-      document.getElementById('about-pl').style.display = 'block';
-      document.getElementById('about-en').style.display = 'none';
-      document.querySelector('[data-page="home"]').textContent = 'Teksty';
-      document.querySelector('[data-page="about"]').textContent = 'O mnie';
-      document.querySelector('.footer-text').textContent = 'Piotr Dzieszko — Teksty i refleksje';
-    }
-
-    // If we're on an article, go back to home
-    const activePage = document.querySelector('.page.active');
-    if (activePage && !['page-home', 'page-about'].includes(activePage.id)) {
-      showPage('home');
-    }
-
-    // Re-trigger list animations
-    const items = document.querySelectorAll('.writing-item');
-    items.forEach(item => {
-      item.style.animation = 'none';
-      item.offsetHeight;
-      item.style.animation = '';
+  // ===== Przycisk "skopiuj link" pod każdym esejem =====
+  function initShareButtons() {
+    document.querySelectorAll('.article-end').forEach(end => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'share-link';
+      btn.textContent = UI[currentLang].copy;
+      btn.addEventListener('click', () => {
+        const done = () => {
+          btn.textContent = UI[currentLang].copied;
+          setTimeout(() => { btn.textContent = UI[currentLang].copy; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(location.href).then(done, () => window.prompt('', location.href));
+        } else {
+          window.prompt('', location.href);
+        }
+      });
+      end.insertAdjacentElement('afterend', btn);
     });
   }
+
+  window.addEventListener('hashchange', () => {
+    const r = parseHash();
+    // Nieznany lub niepełny adres (np. #/pl/literowka albo #/pl/tea)
+    // sprowadzamy do adresu kanonicznego, bez dokładania wpisu do historii.
+    const target = hashFor(r.lang, r.view);
+    if (location.hash !== target) history.replaceState(null, '', target);
+    applyRoute(r.lang, r.view);
+  });
 
   // Header scroll effect
   window.addEventListener('scroll', () => {
     document.getElementById('header').classList.toggle('scrolled', window.scrollY > 10);
   });
+
+  // ===== Start =====
+  initShareButtons();
+  (function () {
+    const r = parseHash();
+    const target = hashFor(r.lang, r.view);
+    if (location.hash !== target) history.replaceState(null, '', target);
+    applyRoute(r.lang, r.view, false);
+  })();
 </script>
 <script data-goatcounter="https://dzieszko.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
