@@ -257,6 +257,15 @@
     margin-bottom: 0;
   }
 
+  .article-body h2 {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: -0.005em;
+    margin: 2.4em 0 0.7em;
+  }
+
   .article-end {
     text-align: center;
     margin-top: 64px;
@@ -346,6 +355,7 @@
   .writing-item:nth-child(4) { animation-delay: 0.26s; }
   .writing-item:nth-child(5) { animation-delay: 0.33s; }
   .writing-item:nth-child(6) { animation-delay: 0.40s; }
+  .writing-item:nth-child(7) { animation-delay: 0.47s; }
 
   /* ===== RESPONSIVE ===== */
   @media (max-width: 600px) {
@@ -434,6 +444,15 @@
         <h2 class="writing-title">Herbata</h2>
         <p class="writing-excerpt">Są historie, które po czasie pamiętam nieco odmiennie. Niektóre pamiętam zupełnie inaczej. Są też takie, które wydają się niebywałe, ale były właśnie takie.</p>
       </li>
+      <li class="writing-item" onclick="showArticle('czterdziesci')">
+        <div class="writing-meta">
+          <span class="tag">Esej</span>
+          <span class="dot">●</span>
+          <span>Grudzień 2026</span>
+        </div>
+        <h2 class="writing-title">Czterdzieści</h2>
+        <p class="writing-excerpt">Zacząłem ten wpis w dniu, gdy kończyłem 40 lat. Zawsze myślałem, że 40 lat to już bardzo dużo.</p>
+      </li>
     </ul>
 
     <ul class="writing-list" id="writing-list-en" style="display:none;">
@@ -490,6 +509,15 @@
         </div>
         <h2 class="writing-title">Tea</h2>
         <p class="writing-excerpt">Some stories shift with time. Others I remember as something else entirely. And some seem unbelievable — but that's exactly how they were.</p>
+      </li>
+      <li class="writing-item" onclick="showArticle('forty')">
+        <div class="writing-meta">
+          <span class="tag">Essay</span>
+          <span class="dot">●</span>
+          <span>December 2026</span>
+        </div>
+        <h2 class="writing-title">Forty</h2>
+        <p class="writing-excerpt">I started writing this on the day I turned 40. I always thought 40 was a lot.</p>
       </li>
     </ul>
   </div>
@@ -842,6 +870,66 @@
     <div class="article-end">· · ·</div>
   </div>
 
+  <!-- ARTICLE: CZTERDZIEŚCI (PL) -->
+  <div class="page" id="page-czterdziesci">
+    <div class="article-header">
+      <a class="article-back" onclick="showPage('home')">← Wróć do tekstów</a>
+      <div class="writing-meta">
+        <span class="tag">Esej</span>
+        <span class="dot">●</span>
+        <span>Grudzień 2026</span>
+      </div>
+      <h1>Czterdzieści</h1>
+    </div>
+    <div class="article-body">
+      <p>Zacząłem ten wpis w dniu, gdy kończyłem 40 lat. Zawsze myślałem, że 40 lat to już bardzo dużo. Jestem najmłodszym dzieckiem i początek mojej kariery nie był typowy. Pewnie dlatego wydawało mi się od zawsze, że jestem bardzo młody. Młodszy, niż wynikałoby z metryki. I jeszcze mam czas. Pewnie nadal go mam, choć nigdy nie wiadomo na pewno, ale 40 lat to dobry moment, by się na chwilę zatrzymać i zastanowić.</p>
+      <p>Nie mam żadnej struktury, pomysłu czy sposobu, by napisać coś mądrego. Jeden konkretny poniedziałek w życiu też pewnie nie jest pretekstem, by nagle odkryć życiową prawdę i napisać coś odkrywczego. Jest to jednak okres, który zmusza do refleksji. Już od jakiegoś czasu. O czym myślę zatem w tym momencie?</p>
+      <h2>Cierpienie to iloczyn: ból razy opór.</h2>
+      <p>Trudno jest uniknąć cierpienia. Nie da się uniknąć bólu. Można jednak pracować, by mnożnik był jak najniższy. A przy niskim mnożniku iloczyn też jest niski. Zafiksowanie się na konkretnych oczekiwaniach i preferencjach sprawia, że cierpię. Setki razy chciałem, żeby wydarzenia układały się zgodnie z moimi preferencjami. One robiły to z rzadka. Wielokrotnie jednak okazywało się, że scenariusz, którego nie chciałem, był dobry. Zaczynałem go lubić. Czasem spełniał się ten, którego bardzo chciałem. I wcale nie było tak, jak sobie wyobrażałem. Ocena wydarzeń przychodzi łatwo, gdy patrzymy wstecz. Umysł wkłada wówczas wszystko na odpowiednie półki, do ulubionych szuflad. I już pojawia się gotowa historia oraz jej interpretacja. Trudno jest mi jednak nie spojrzeć wstecz i nie pomyśleć: było dokładnie tak, jak miało być. Były błędy, rozczarowania, porażki, ale przecież niczego bym nie zmienił. Czyli przez 40 lat życie wiedziało lepiej. Dlaczego jutro też nie miałoby tego wiedzieć? To, że boję się przyszłości, nie oznacza, że muszę chcieć ją zmienić.</p>
+      <h2>Akceptacja negatywnego doświadczenia to pozytywne doświadczenie.</h2>
+      <p>Ta myśl łączy się z poprzednią, bo akceptacja to zmniejszanie oporu wobec tego, co i tak się dzieje bądź wydarzy. Przeżywałem czasem momenty, w których życie odsłaniało przede mną swoją pełną katastrofę. Nazywam tak wydarzenia, przed którymi się do imentu wzbraniam, ale nie mogę ich uniknąć. Dochodzi wtedy do pewnego przesilenia. Do momentu, w którym utrzymanie jakiejkolwiek iluzji kontroli jest niemożliwe. Wtedy pozostaje się poddać. I to poddanie przynosi trudną do opisania ulgę. Jakby trzymać wielki ciężar i nagle, nie wiadomo skąd, zjawia się ktoś i łagodnie mówi: możesz już to odłożyć. I tak zaraz spadnie. I nagle okazuje się, że cokolwiek trudnego nie byłoby przed nami, akceptacja tego jest pozytywnym doświadczeniem. Przynosi ten rodzaj lekkości, którego na co dzień brakuje. Nie da się tego wymusić. To ma swój własny rytm. Próba zmuszenia się do akceptacji to trochę jak podjęcie decyzji, że teraz się kogoś już nie kocha. Nie da się tym sterować, ale już sama wiedza o tym potrafi przynieść ukojenie.</p>
+      <h2>Ludzie zapomną, co zrobiłeś, ale zapamiętają, jak dzięki Tobie się poczuli.</h2>
+      <p>To prawda, która wracała do mnie wielokrotnie. Zarówno gdy dotyczyła mnie, jak i innych. Najlepiej czuję się wśród ludzi, którzy mnie akceptują i nie oceniają. To przy nich wychodzi ze mnie to, co najlepsze. Mam motywację i chcę dawać z siebie wszystko. Są ludzie, przy których łatwo odczuć pewien bliżej nieokreślony dyskomfort. Jakiś rodzaj milczącego swędzenia w relacjach. Do każdego czasownika, jak ufać, szanować, motywować, można dodać „ale”. I mimo osiągnięć taka relacja zostaje we mnie oznaczona jako trudna. A gdy przypominam sobie czasem nieświadomie jej sceny, delikatnie się otrząsam. Taka relacja może często dotyczyć ludzi, którzy osiągali wiele. Byli też szczodrzy w dzieleniu się wszystkim. Ten rodzaj ciężaru, jakiegoś obciążenia, sprawiał jednak, że dopiero gdy relacja się kończyła, czułem, że znów mogę oddychać swobodnie.</p>
+      <p>A w drugą stronę to jeszcze ciekawsze. Taką ogromną, przepastną wdzięczność dostawałem od ludzi, dla których obiektywnie zrobiłem niewiele. Najczęściej mówili mi, że nikt w nich nie wierzył nigdy tak jak ja. Gdy buduję z kimś relację, zaufanie, szacunek, radość – naturalnie zaczynam w tego kogoś wierzyć. I kibicować mu z całego serca. Zostaję jego fanem. A to potem wraca w najbardziej niespodziewany sposób. Gdy często po czasie dowiaduję się, że uwierzenie w kogoś, docenienie go, wysłuchanie zrobiło właśnie największą różnicę i zostało z kimś na dłużej. Czasem na zawsze.</p>
+      <h2>Dmuchać w czyjeś żagle</h2>
+      <p>Poprzednia myśl dość naturalnie przywiodła mnie do tej. Od dawna czuję, że szczera, otwarta rozmowa to aspekt mojej pracy, mojego życia, który daje mi najwięcej satysfakcji i radości. Zbudowanie z kimś głębokiego połączenia to coś, dzięki czemu czuję, że żyję. I że jest to dobre życie. Wszystkie najlepsze rzeczy, jakie zdarzyły mi się w życiu, wyniknęły z ciekawości i otwartości na drugiego człowieka. Przez dłuższy czas myślałem, że ja po prostu lubię rozmawiać. Ostatnio dotarło do mnie, że te rozmowy mają pewien wspólny mianownik. Często są o tym, że w kogoś wierzę bardziej niż on sam. Że chcę dmuchać w czyjeś żagle. A to sprawia, że ta osoba zaczyna widzieć w sobie potencjał, który zawsze tam był, choć ukryty. Towarzyszenie w tej podróży, obserwowanie, jak ludzie się zmieniają, odkrywają nowych, lepszych siebie, to najlepsze i najbardziej leczące uczucie, jakiego doświadczyłem.</p>
+      <h2>Czerwona lampka to miecz obosieczny</h2>
+      <p>Jestem dzieckiem z czerwoną lampką. Niektórzy nazywają to „dzieckiem czujką”. Mam ultrawyczulone wszystkie zmysły na to, jak czują się inni ludzie. Nieustannie skanuję otoczenie. Oceniam, czy każdy czuje się komfortowo. Czy jakiś nieznaczny grymas, niewidoczny tik, nie zwiastuje nadchodzącego i rosnącego powoli niezadowolenia. A gdy tak się dzieje, snuję niesamowitą sieć scenariuszy, jak temu zapobiec. Jak to zaopiekować. Jak rozbroić ten granat, zanim w ogóle zdąży się uzbroić. To sprawia, że wielu czuje się ze mną dobrze, naturalnie, wygodnie. Niektórzy się otwierają i zaczynają ufać. Ale to działa też w momentach, gdy nikogo nie ma obok. Wieczny strach, dyskomfort, nasłuchiwanie. Te momenty, gdy świeci słońce, tarzam się na trawie z bliskimi. Mam wszystko: pachnącą kawę i czas. A moje serce wciąż momentami pomija jedno uderzenie. Oczy wciąż szukają zagrożeń. Zastanawiam się bez ustanku, czy rachunki zapłacone, ubezpieczenie odnowione, kiedy dentysta, czy nic nie boli. A może jednak boli? Ciągle analizuję, skąd przyjdzie kolejny cios i kolejne zagrożenie. Czasem z tego powodu nie mogę spać, choć jestem tak okropnie zmęczony.</p>
+      <p>Moja czerwona lampka dała mi życie, jakie wiodę. Z całym jego inwentarzem. Choć tych trudnych części często nikt inny nie widzi i trudno je zrozumieć.</p>
+    </div>
+    <div class="article-end">· · ·</div>
+  </div>
+
+  <!-- ARTICLE: FORTY (EN) -->
+  <div class="page" id="page-forty">
+    <div class="article-header">
+      <a class="article-back" onclick="showPage('home')">← Back to writing</a>
+      <div class="writing-meta">
+        <span class="tag">Essay</span>
+        <span class="dot">●</span>
+        <span>December 2026</span>
+      </div>
+      <h1>Forty</h1>
+    </div>
+    <div class="article-body">
+      <p>I started writing this on the day I turned 40. I always thought 40 was a lot. I'm the youngest child, and my career didn't start the usual way. Maybe that's why I've always felt very young. Younger than my birth certificate says. With time still on my side. Maybe it still is, though you never know for sure. But 40 is a good moment to stop for a while and think.</p>
+      <p>I don't have a structure, an idea, or a way to write something wise. One particular Monday is probably no excuse to suddenly discover some great truth about life and write something revelatory. Still, it's a time that makes you reflect. It has been for a while now. So what's on my mind right now?</p>
+      <h2>Suffering is a product: pain times resistance.</h2>
+      <p>Suffering is hard to avoid. Pain can't be avoided at all. But you can work on keeping the multiplier as low as possible. And when the multiplier is low, so is the product. Clinging to particular expectations and preferences is what makes me suffer. Hundreds of times I wanted things to unfold the way I preferred. They rarely did. And yet, again and again, the scenario I didn't want turned out to be good. I came to like it. Sometimes the one I wanted badly did come true. And it was nothing like I'd imagined. Judging events is easy in hindsight. The mind puts everything on the right shelves, into its favorite drawers. And there it is: a ready-made story, complete with its interpretation. Still, it's hard for me not to look back and think: it was exactly the way it was meant to be. There were mistakes, disappointments, failures, but I wouldn't change a thing. So for 40 years, life knew better. Why wouldn't it know better tomorrow? Being afraid of the future doesn't mean I have to want to change it.</p>
+      <h2>Accepting a negative experience is a positive experience.</h2>
+      <p>This thought follows from the last one, because acceptance means lowering your resistance to what is happening, or will happen, anyway. There have been moments when life laid out its full catastrophe in front of me. That's what I call the things I resist with everything I have but can't escape. Then comes a kind of tipping point. The moment when holding on to any illusion of control becomes impossible. All that's left is to surrender. And that surrender brings a relief that's hard to describe. Like holding a huge weight when suddenly, out of nowhere, someone appears and says gently: you can put it down now. It's about to fall anyway. And suddenly it turns out that whatever hard thing lies ahead, accepting it is a positive experience. It brings a kind of lightness that everyday life lacks. You can't force it. It keeps its own rhythm. Trying to force yourself into acceptance is a bit like deciding you no longer love someone. You can't steer it. But just knowing that can bring comfort.</p>
+      <h2>People will forget what you did, but they'll remember how you made them feel.</h2>
+      <p>This truth has come back to me many times. Both when it was about me and when it was about others. I feel best among people who accept me and don't judge me. Around them, the best in me comes out. I feel driven, and I want to give it everything I've got. There are people around whom it's easy to feel a vague, hard-to-name discomfort. A kind of silent itch in the relationship. To every verb — trust, respect, motivate — you could add a “but.” And despite everything achieved, the relationship gets filed away inside me as difficult. When its scenes come back to me, sometimes without my noticing, I give a slight shudder. These are often people who achieved a great deal. People who were generous, too, ready to share everything. And yet that weight, that kind of burden, meant that only when the relationship ended could I breathe freely again.</p>
+      <p>The other way around, it gets even more interesting. The deepest, most boundless gratitude came from people for whom, objectively, I'd done very little. Most often they told me no one had ever believed in them the way I did. When I build a relationship with someone, with trust, respect and joy, I naturally start to believe in them. And to root for them with all my heart. I become their fan. And it comes back in the most unexpected ways. Often only much later do I find out that believing in someone, appreciating them, listening to them was exactly what made the biggest difference, and stayed with them for a long time. Sometimes forever.</p>
+      <h2>Wind in someone's sails</h2>
+      <p>The previous thought brought me here quite naturally. I've long felt that honest, open conversation is the part of my work, and of my life, that gives me the most satisfaction and joy. A deep connection with another person is what makes me feel alive. And makes me feel it's a good life. All the best things that have happened to me grew out of curiosity and openness toward other people. For a long time I thought I simply liked talking. Recently it dawned on me that these conversations share a common thread. Often they're about believing in someone more than they believe in themselves. About wanting to be the wind in their sails. And then that person starts to see a potential in themselves that was always there, only hidden. Walking beside them on that journey, watching people change and discover new, better versions of themselves, is the best and most healing feeling I've ever known.</p>
+      <h2>The red warning light is a double-edged sword</h2>
+      <p>I'm a child with a red warning light. Some call it a “sentinel child.” Every one of my senses is hyper-tuned to how other people feel. I'm constantly scanning the room. Checking whether everyone's comfortable. Whether some slight grimace, some invisible tic, signals a displeasure that's coming and slowly growing. And when it is, I spin an incredible web of scenarios for how to prevent it. How to take care of it. How to defuse the grenade before it even has time to arm itself. It's why many people feel good around me, natural, at ease. Some open up and start to trust. But it also runs when there's no one around. Constant fear, unease, listening out. Those moments when the sun is shining and I'm rolling in the grass with the people I love. I have everything: fragrant coffee, and time. And still, every now and then, my heart skips a beat. My eyes keep searching for threats. I keep wondering, without pause: are the bills paid, is the insurance renewed, when's the dentist, does anything hurt? Or maybe it does? I'm forever working out where the next blow will come from, the next threat. Sometimes it keeps me awake at night, even though I'm so terribly tired.</p>
+      <p>My red warning light gave me the life I lead. With everything that comes with it. Though the hard parts are often invisible to anyone else, and hard to understand.</p>
+    </div>
+    <div class="article-end">· · ·</div>
+  </div>
+
 </main>
 
 <footer>
@@ -870,7 +958,9 @@
     { pl: { page: 'podloga',      slug: 'skrzypiaca-podloga',          title: 'Skrzypiąca podłoga' },
       en: { page: 'creaky-floor', slug: 'the-creaky-floor',            title: 'The Creaky Floor' } },
     { pl: { page: 'herbata',      slug: 'herbata',                     title: 'Herbata' },
-      en: { page: 'tea',          slug: 'tea',                         title: 'Tea' } }
+      en: { page: 'tea',          slug: 'tea',                         title: 'Tea' } },
+    { pl: { page: 'czterdziesci', slug: 'czterdziesci',                title: 'Czterdzieści' },
+      en: { page: 'forty',        slug: 'forty',                       title: 'Forty' } }
   ];
 
   const UI = {
